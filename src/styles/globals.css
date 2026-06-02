@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --thrive: #1F8B5D;
+  --thrive-deep: #136840;
+  --thrive-soft: #D9EDE2;
+  --sun: #F4B23E;
+  --signal: #3D7AFF;
+  --bg-base: #F8F8F4;
+  --bg-raised: #FFFFFF;
+  --bg-sunken: #EDEDE6;
+  --ink-primary: #0E1814;
+  --ink-secondary: #3E4943;
+  --ink-muted: #7B8580;
+  --border-subtle: #DCDCD3;
+  --border-strong: #0E1814;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-sm: 0 1px 2px rgba(14, 24, 20, 0.04);
+  --shadow-md: 0 4px 12px rgba(14, 24, 20, 0.06);
+  --shadow-lg: 0 12px 32px rgba(14, 24, 20, 0.10);
+}
+
+[data-theme='dark'] {
+  --thrive: #3DBA82;
+  --thrive-deep: #1F8B5D;
+  --thrive-soft: #1A2A22;
+  --sun: #F4B23E;
+  --signal: #5C8FFF;
+  --bg-base: #0B100D;
+  --bg-raised: #131A16;
+  --bg-sunken: #070A08;
+  --ink-primary: #F0F0EA;
+  --ink-secondary: #C8CDC8;
+  --ink-muted: #7B8580;
+  --border-subtle: #26302B;
+  --border-strong: #F0F0EA;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.50);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  background-color: var(--bg-base);
+  color: var(--ink-primary);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Source Serif 4', 'Iowan Old Style', 'Apple Garamond', Georgia, serif;
+    font-weight: 400;
+    color: var(--ink-primary);
+    letter-spacing: -0.01em;
+  }
+  h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.1; }
+  h2 { font-size: clamp(32px, 3.4vw, 44px); line-height: 1.15; }
+  h3 { font-size: 28px; line-height: 1.2; font-weight: 500; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-eyebrow {
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .font-mono-ui { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+}
+
+/* Wordmark dot bob — matches production thriv.es nav exactly */
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: 'Source Serif 4', 'Iowan Old Style', 'Apple Garamond', Georgia, serif;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+.wordmark-dot {
+  display: block;          /* flex item inside .wordmark */
+  color: var(--thrive);
+  animation: dotBob 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-dot { animation: none; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-sunken); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
+
+/* Focus styles — signal blue */
+*:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--thrive-soft);
+  color: var(--thrive-deep);
+}
+
+[data-theme='dark'] ::selection {
+  background-color: var(--thrive-soft);
+  color: var(--thrive);
+}
+
+@keyframes dotBob {
+  0%   { transform: translateY(0px); }
+  100% { transform: translateY(-2px); }
+}

@@ -1,0 +1,22 @@
+name = "transcriber"
+compatibility_date = "2024-01-01"
+pages_build_output_dir = "dist"
+
+[env.production]
+name = "transcriber"
+
+[[env.production.d1_databases]]
+binding = "TRANSCRIBER_DB"
+database_name = "transcriber-db"
+database_id = "9d397bf6-7e1d-4d85-a99a-54344b8319bd"
+
+[[env.production.r2_buckets]]
+binding = "TRANSCRIBER_BUCKET"
+bucket_name = "transcriber"
+
+[env.production.vars]
+ENVIRONMENT = "production"
+# Replace with your own Cloudflare account id before deploying.
+CF_ACCOUNT_ID = "REPLACE_WITH_YOUR_ACCOUNT_ID"
+CF_AI_GATEWAY = "transcriber"
+# CF_AIG_TOKEN must be set via `wrangler pages secret put CF_AIG_TOKEN`
